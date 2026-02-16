@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Přihláška na soutěž v plivání ohně</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+  <div class="text" id="movingText">
+    🚗
+</div> 
+
+<script>
+    const text = document.getElementById("movingText");
+
+    let position = -text.offsetWidth;
+    let speed = 1;           
+    let acceleration = 0.02; 
+    let maxSpeed = 20;       // maximální rychlost
+
+    function animate() {
+        position += speed;
+
+        if (speed < maxSpeed) {
+            speed += acceleration;
+        }
+
+        text.style.left = position + "px";
+
+        // Pokud text vyjede celý vpravo, resetuje se zpět vlevo
+        if (position > window.innerWidth) {
+            position = -text.offsetWidth;
+            speed = 1; // znovu začíná pomalu
+        }
+
+        requestAnimationFrame(animate);
+    }
+
+    animate();
+</script>
+
+
+
+    <form action="https://formsubmit.co/sdobias@spskt.cz" method="post" enctype="multipart/form-data">
+      
+     
+      <a href="index.html">Zpátky na domovskou stránku</a>
+      <h1>Přihláška draka</h1>
+     
+      <label for="name"> Jméno draka:</label>
+        <input type="text" id="name" name="Jméno" required>
+        <br><br>
+
+        <label for="name"> Pohlaví zvířete:</label>
+        Muž<input type="radio" id="gender2" name="Pohlaví" >
+        Žena<input type="radio" id="gender" name="Pohlaví" >
+        <br><br>
+
+        <label for="name"> Datum narození draka:</label>
+        <input type="date" id="age" name="Datum narození:" max="2015-11-10" > 
+        <br><br>
+
+        <label for="name"> Barva šupin draka:</label>
+        <input type="color" id="Colour" name="Barva šupin:" > 
+        <br><br>
+
+        <label for="name"> Počet sežraných osob:</label>
+        <input type="number" id="sezranyosoby" name="Počet sežraných osob" min="0" max="1000">
+        <br><br>
+
+        <label for="name"> Délka ohnivého dechu</label>
+        <input type="range" id="delka" name="Délka ohnivého dechu"     min="0" 
+        max="100" 
+        step="1" 
+        value="50"
+        oninput="vystup.value = delka.value"
+      >
+
+
+
+      <output id="vystup">50</output> 
+        <br><br>
+
+        <label for="check"> Můj drak má certifikát nehořlavosti:</label>
+        <input type="checkbox" id="certificate" name="Certifikát nehořlavosti" >
+        <br><br>
+
+        <label for="name"> Letový kód draka:</label>
+        <input type="text" id="code" name="Letový kód draka" > 
+        <br><br>
+
+        <label for="name"> Fotografie draka:</label>
+        <input type="file" name="Fotografie draka" accept="image/png, image/jpeg, image/webp">
+        <br><br>
+
+        <label for="hudba">Disciplíny (lze vybrat více se stisknutým ctrl):</label>
+         <select multiple id="name6" name="character" >
+         <option>Plivání ohně na cíl</option>
+        <option>Nejhlasitější řev</option>
+        <option>Let mezi sopkami</option>
+        </select>
+        <br><br><br><br>
+        <h2>Váš email:</h2>
+        <label for="name"> Váš email:</label>
+        <input type="email" id="email" name="Email" required>
+        <br><br>
+
+        <label for="name"> Vaše heslo:</label>
+        <input type="password" id="password" name="Heslo"  required>
+        <br><br>
+
+<button class="button2" type="reset">Reset </button>
+<button class="button1" type="submit">Odeslat přihlášku</button>
+
+    </form>
+
+
+       
+        
+</body>
+</html>

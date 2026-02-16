@@ -1,0 +1,54 @@
+body{
+    font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    align-items: center;text-align: center; background-image:url(R.jpg);}
+    
+
+form {
+    margin: auto;
+    padding: 15px;
+    border: 1px solid #000000;
+    background-color: #6f9dff;
+    text-align: center;
+    width: 600px;}
+
+    .button2{
+        animation-name: move;
+        animation-duration: 1000ms;
+        background-color: yellow;
+    }
+    @keyframes move{
+        from {transform: translate(0px, 0px);} }
+        to {transform: translate(10px, 10px);}
+        
+
+.button1:hover {
+    rotate: 2deg;
+    animation-duration: 200ms;
+    scale: 1.4;
+    color-scheme: rgb(111, 22, 33);
+    color: rgb(11, 2, 33);
+    background-color: rgb(111, 22, 33);;
+}
+.button2:hover{
+    transform: translate(10px, 10px);
+    transition-duration: 0.8s;
+    
+    }
+
+    
+
+.button2:active{
+    background-color: darkblue;
+}
+
+
+
+.text {
+    position: fixed;
+    top: 0;
+    left: 0;
+    white-space: nowrap;
+    font-size: 32px;
+    font-family: Arial, sans-serif;
+    padding: 10px;
+}
